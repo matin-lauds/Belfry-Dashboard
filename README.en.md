@@ -7,7 +7,7 @@ This dark dashboard prototype follows one record from a usage overview to a filt
 ## Preview locally
 
 ```sh
-git clone https://github.com/matin-lauds/admin-dashboard-design.git
+git clone https://github.com/matin-lauds/Belfry-Dashboard.git admin-dashboard-design
 cd admin-dashboard-design
 ```
 
