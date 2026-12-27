@@ -1,8 +1,6 @@
 # Admin Dashboard Design
 
-[简体中文](README.md) · **English**
-
-A dark operations dashboard built around checking resource usage and reviewing individual records. The HTML, CSS and JavaScript example connects **overview → filtered list → detail → status edit** so you can review the workflow before integrating it into an existing admin application.
+This dark dashboard prototype follows one record from a usage overview to a filtered list, a detail view, and a status change. The example runs locally with HTML, CSS, and JavaScript, using sample records. You can review the workflow before integrating it into an existing admin application.
 
 [Example source](admin-dashboard-design/assets/index.html) · [Visual system](admin-dashboard-design/references/visual-system.md) · [Component and data contracts](admin-dashboard-design/references/component-patterns.md) · [Review checklist](admin-dashboard-design/references/verification.md)
 
