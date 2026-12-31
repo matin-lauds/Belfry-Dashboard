@@ -92,6 +92,20 @@ The overview is a separate snapshot of 128 records. Editing the three sample row
 
 The demo switches local panels. Authentication, authorization, persistence and analytics APIs belong to the host. Run `node --check belfry-dashboard/assets/dashboard.js` for a syntax check and use a browser for interaction tests.
 
+## GitHub Packages
+
+For projects that use npm, [configure GitHub Packages authentication](https://docs.github.com/en/packages/working-with-a-github-packages-registry/working-with-the-npm-registry#authenticating-to-github-packages) with `read:packages`. Add this scope to your project’s `.npmrc` and keep credentials in your user configuration.
+
+~~~ini
+@matin-lauds:registry=https://npm.pkg.github.com
+~~~
+
+~~~sh
+npm install @matin-lauds/belfry-dashboard
+~~~
+
+To install the skill manually, copy `node_modules/@matin-lauds/belfry-dashboard/belfry-dashboard/` into your agent’s skills directory. You can also [download a release ZIP](https://github.com/matin-lauds/Belfry-Dashboard/releases) without registry credentials.
+
 ## License
 
 [Noncommercial License 1.0](LICENSE) · Copyright © 2026 Amireux ([@matin-lauds](https://github.com/matin-lauds)).
