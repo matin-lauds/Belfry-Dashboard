@@ -1,0 +1,151 @@
+/* Leave host pages untouched. Mount the template inside one .admin-demo root. */
+.admin-demo {color-scheme: dark;--deep:#0f0f10;--canvas:#141415;--card:#19191b;--raised:#232325;--line:rgba(255,255,255,.08);--strong-line:rgba(255,255,255,.14);--ink:#ededed;--secondary:#a1a1a6;--muted:#96969c;--green:#4cc38a;--amber:#f59e0b;--red:#e5484d;--ease:cubic-bezier(.22,1,.36,1)}
+:where(.admin-demo) * {box-sizing:border-box}
+.admin-demo {
+  --font-ui:-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --font-id:ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --font-editorial:"Skill Tinos", Tinos, "Noto Serif SC", Georgia, serif;
+  box-sizing:border-box;overflow-wrap:anywhere;margin:0;background:var(--canvas);color:var(--ink);
+  font:400 14px/1.6 var(--font-ui);
+}
+:where(.admin-demo) [hidden] {display:none!important}
+:where(.admin-demo) button, :where(.admin-demo) input, :where(.admin-demo) select {font:inherit;color:inherit}
+:where(.admin-demo) button {cursor:pointer}
+:where(.admin-demo) button:disabled {opacity:.5;cursor:not-allowed}
+:where(.admin-demo) :focus-visible {outline:2px solid #93c5fd;outline-offset:3px}
+:where(.admin-demo) h1, :where(.admin-demo) h2, :where(.admin-demo) p {margin:0}
+:where(.admin-demo) h1 {font-size:24px;line-height:1.25}
+:where(.admin-demo) h2 {font-size:16px;margin:0 0 8px}
+:where(.admin-demo) :is(h1,h2) {font-weight:700}
+:where(.admin-demo) :is(h1,h2).editorial-heading {font-family:var(--font-editorial)}
+:where(.admin-demo) .muted, :where(.admin-demo) small {color:var(--secondary)}
+:where(.admin-demo) small {font-size:12px}
+:where(.admin-demo) .admin-shell {display:grid;grid-template-columns:236px minmax(0,1fr);min-height:100dvh}
+:where(.admin-demo) .sidebar {position:sticky;overflow:auto;top:0;height:100dvh;background:var(--deep);border-right:1px solid var(--line);padding:20px 14px 16px;display:flex;flex-direction:column;gap:24px;z-index:2}
+:where(.admin-demo) .brand {font-size:18px;font-weight:700;padding:4px 10px}
+:where(.admin-demo) .sidebar nav {display:flex;flex-direction:column;gap:4px;flex:1}
+:where(.admin-demo) .sidebar nav button {display:flex;align-items:center;gap:10px;text-align:left;min-height:36px;padding:0 10px;background:transparent;color:var(--secondary);border:1px solid transparent;border-radius:8px;white-space:normal}
+:where(.admin-demo) .sidebar nav button:hover, :where(.admin-demo) .sidebar nav button[aria-current="page"] {background:var(--raised);color:var(--ink);border-color:var(--line)}
+:where(.admin-demo) .sidebar nav button[aria-current="page"] {font-weight:700}
+:where(.admin-demo) .sidebar svg {width:16px;height:16px;stroke:currentColor;stroke-width:1.5;fill:none;stroke-linecap:round;stroke-linejoin:round}
+:where(.admin-demo) .annotation {color:var(--muted);font-size:12px;border-top:1px solid var(--line);padding-top:12px}
+:where(.admin-demo) main {min-width:0;max-width:1240px;width:100%;margin:0 auto;padding:32px 40px 72px}
+:where(.admin-demo) .page-head, :where(.admin-demo) .resource header, :where(.admin-demo) .toolbar, :where(.admin-demo) .meter-label, :where(.admin-demo) .kv div {display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+:where(.admin-demo) .page-head {margin-bottom:20px}
+:where(.admin-demo) .page-head p {margin-top:5px}
+:where(.admin-demo) .card, :where(.admin-demo) .resource {border:1px solid var(--line);background:var(--card);border-radius:12px;min-width:0}
+:where(.admin-demo) .kpi-grid, :where(.admin-demo) .resource-grid, :where(.admin-demo) .stat-grid, :where(.admin-demo) .insets, :where(.admin-demo) .rings {display:grid;gap:16px}
+:where(.admin-demo) .kpi-grid {grid-template-columns:repeat(3,minmax(0,1fr));margin-bottom:16px}
+:where(.admin-demo) .kpi {padding:20px 24px;display:grid;gap:8px}
+:where(.admin-demo) .kpi span {color:var(--secondary);font-size:13px}
+:where(.admin-demo) .kpi strong {font-size:36px;font-weight:700;line-height:1.1;font-variant-numeric:tabular-nums}
+:where(.admin-demo) .resource-grid {grid-template-columns:repeat(2,minmax(0,1fr))}
+:where(.admin-demo) .resource {background:linear-gradient(#1b1b1e,#171719);border-radius:14px;padding:20px 22px;display:grid;gap:16px;align-content:start}
+:where(.admin-demo) .resource header h2 {margin:0}
+:where(.admin-demo) .inset {display:grid;gap:5px;background:#121214;border:1px solid var(--line);border-radius:11px;padding:13px 15px;min-width:0;overflow-wrap:anywhere}
+:where(.admin-demo) .inset strong {font-size:25px;font-variant-numeric:tabular-nums;line-height:1.3}
+:where(.admin-demo) .insets, :where(.admin-demo) .rings {grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+:where(.admin-demo) .meter {display:grid;gap:6px}
+:where(.admin-demo) .meter-label {color:#c4c4ca;font-size:12.5px;font-variant-numeric:tabular-nums}
+:where(.admin-demo) progress {width:100%;height:8px;appearance:none;border:0;border-radius:999px;background:var(--raised);accent-color:var(--green);overflow:hidden}
+:where(.admin-demo) progress::-webkit-progress-bar {background:var(--raised);border-radius:999px}
+:where(.admin-demo) progress::-webkit-progress-value {background:var(--green);border-radius:999px}
+:where(.admin-demo) progress::-moz-progress-bar {background:var(--green);border-radius:999px}
+:where(.admin-demo) progress.warn::-webkit-progress-value {background:var(--amber)}
+:where(.admin-demo) progress.warn::-moz-progress-bar {background:var(--amber)}
+:where(.admin-demo) progress.warn {accent-color:var(--amber)}
+:where(.admin-demo) .ring-card {display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px}
+:where(.admin-demo) .ring {--tone:var(--green);width:88px;height:88px;border-radius:50%;background:conic-gradient(var(--tone) var(--pct),var(--raised) 0);display:grid;place-items:center;position:relative}
+:where(.admin-demo) .ring::before {content:"";position:absolute;inset:7px;border-radius:50%;background:#121214}
+:where(.admin-demo) .ring strong {position:relative;font-size:15px}
+:where(.admin-demo) .ring.danger {--tone:var(--red)}
+:where(.admin-demo) .ring-card .ring-title {font-size:13px}
+:where(.admin-demo) .badge {display:inline-flex;align-items:center;justify-content:center;gap:6px;min-width:76px;min-height:26px;padding:2px 8px;border-radius:7px;background:rgba(255,255,255,.04);color:#b4b4ba;border:1px solid var(--strong-line);font-size:12px;font-weight:600}
+:where(.admin-demo) .badge::before {content:"";width:6px;height:6px;border-radius:50%;background:currentColor;flex:none}
+:where(.admin-demo) .badge.good {color:#6ee7b7;background:#17352b;border-color:#296748}
+:where(.admin-demo) .badge.warn {color:#fcd34d;background:#332917;border-color:#725629}
+:where(.admin-demo) .notice {color:#fde68a;background:#2b2519;border:1px solid #725629;border-radius:8px;padding:10px 12px;font-size:13px}
+:where(.admin-demo) .kv {margin:0;border-top:1px solid var(--line);padding-top:10px;display:grid;gap:8px;font-size:12.5px;color:var(--secondary)}
+:where(.admin-demo) .kv dd {margin:0;color:var(--ink);overflow-wrap:anywhere}
+:where(.admin-demo) .button, :where(.admin-demo) .segments button {min-height:34px;padding:0 14px;border-radius:8px;border:1px solid var(--strong-line);background:var(--raised);font-size:13px;font-weight:600;transition:background-color 140ms var(--ease),color 140ms var(--ease);white-space:normal}
+:where(.admin-demo) .button:hover:not(:disabled) {background:#2d2d32}
+:where(.admin-demo) .button.primary {background:var(--ink);color:var(--canvas);border-color:var(--ink)}
+:where(.admin-demo) .button.primary:hover:not(:disabled) {background:white}
+:where(.admin-demo) .button.ghost {background:transparent}
+:where(.admin-demo) .toolbar {margin-bottom:12px}
+:where(.admin-demo) .segments {display:inline-flex;gap:4px;padding:4px;border-radius:10px;background:var(--card);border:1px solid var(--line);flex-wrap:wrap}
+:where(.admin-demo) .segments button {min-height:28px;border:0;background:transparent;color:var(--secondary);padding:0 12px}
+:where(.admin-demo) .segments button[aria-pressed="true"] {background:var(--raised);color:var(--ink)}
+:where(.admin-demo) .search-label {display:flex;align-items:center;gap:8px;color:var(--secondary);min-width:0}
+:where(.admin-demo) input, :where(.admin-demo) select {background:var(--card);border:1px solid var(--strong-line);padding:8px 12px;border-radius:8px;min-height:36px;max-width:100%}
+:where(.admin-demo) input::placeholder {color:var(--muted)}
+:where(.admin-demo) #search {width:240px;min-width:0}
+:where(.admin-demo) #result-count {margin-bottom:8px}
+:where(.admin-demo) .record-row {display:flex;align-items:center;gap:12px;padding:12px 16px;border-top:1px solid var(--line)}
+:where(.admin-demo) .record-row:first-child {border-top:0}
+:where(.admin-demo) .record-row:hover {background:var(--raised)}
+:where(.admin-demo) .row-main {flex:1;min-width:0;background:transparent;border:0;display:flex;text-align:left;align-items:center;justify-content:space-between;gap:12px;padding:4px;color:var(--ink)}
+:where(.admin-demo) .row-title {font-weight:600;overflow-wrap:anywhere}
+:where(.admin-demo) .row-id {display:block;color:var(--secondary)}
+:where(.admin-demo) .row-id, :where(.admin-demo) #detail-id {font:400 12px/1.6 var(--font-id)}
+:where(.admin-demo) .empty {padding:32px 24px;color:var(--secondary)}
+:where(.admin-demo) .stat-grid {grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:24px}
+:where(.admin-demo) .stat-grid strong {font-size:16px}
+:where(.admin-demo) #detail-name {margin-top:12px;overflow-wrap:anywhere}
+:where(.admin-demo) .table-scroll {overflow-x:auto}
+:where(.admin-demo) table {border-collapse:collapse;width:100%;min-width:420px;font-variant-numeric:tabular-nums}
+:where(.admin-demo) caption {text-align:left;padding:12px 16px;color:var(--secondary)}
+:where(.admin-demo) th, :where(.admin-demo) td {text-align:left;padding:12px 16px;border-top:1px solid var(--line)}
+:where(.admin-demo) th {background:#1e1e21;color:var(--secondary);font-size:12px}
+:where(.admin-demo) tbody tr:hover {background:var(--raised)}
+:where(.admin-demo) dialog {width:min(504px,calc(100% - 32px));max-height:calc(100dvh - 32px);overflow:auto;background:var(--card);color:var(--ink);border:1px solid var(--strong-line);border-radius:14px;padding:0;box-shadow:0 24px 64px #0009}
+:where(.admin-demo) dialog::backdrop {background:#000b}
+:where(.admin-demo) dialog header, :where(.admin-demo) .dialog-body, :where(.admin-demo) dialog footer {padding:18px 24px}
+:where(.admin-demo) dialog header {border-bottom:1px solid var(--line)}
+:where(.admin-demo) dialog h2 {margin:0}
+:where(.admin-demo) dialog footer {display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px;background:var(--canvas);border-top:1px solid var(--line)}
+:where(.admin-demo) .field {grid-template-columns:minmax(0,1fr);display:grid;gap:6px;margin-bottom:12px}
+:where(.admin-demo) .toast {position:fixed;bottom:max(24px,env(safe-area-inset-bottom));left:50%;transform:translate(-50%,16px);max-width:calc(100% - 32px);padding:10px 18px;border:1px solid var(--strong-line);border-radius:10px;background:var(--raised);opacity:0;pointer-events:none;transition:opacity 180ms var(--ease),transform 180ms var(--ease)}
+:where(.admin-demo) .toast.visible {opacity:1;transform:translate(-50%,0)}
+
+@media(max-width:960px) {
+:where(.admin-demo) .resource-grid {grid-template-columns:1fr}
+}
+
+@media(max-width:900px) {
+:where(.admin-demo) .admin-shell {grid-template-columns:minmax(0,1fr)}
+:where(.admin-demo) .sidebar {height:auto;max-height:45dvh;padding:12px 16px;gap:10px;border-right:0;border-bottom:1px solid var(--line)}
+:where(.admin-demo) .sidebar nav {flex-direction:row;overflow-x:auto;padding:6px;gap:6px}
+:where(.admin-demo) .sidebar nav button {min-height:44px;flex:none}
+:where(.admin-demo) .annotation {display:none}
+:where(.admin-demo) main :focus {scroll-margin-top:min(140px,45dvh)}
+:where(.admin-demo) .brand {padding:0}
+:where(.admin-demo) .sidebar nav button {white-space:nowrap}
+:where(.admin-demo) main {padding:20px 16px 56px}
+:where(.admin-demo) .kpi-grid {grid-template-columns:1fr;gap:12px}
+:where(.admin-demo) .stat-grid {grid-template-columns:repeat(2,minmax(0,1fr))}
+:where(.admin-demo) .button, :where(.admin-demo) .segments button {min-height:44px}
+}
+
+@media(max-width:640px) {
+:where(.admin-demo) .insets {grid-template-columns:1fr}
+:where(.admin-demo) .record-row {flex-wrap:wrap}
+:where(.admin-demo) .row-main {flex-basis:100%;min-height:44px}
+:where(.admin-demo) .record-row>.button {margin-left:auto}
+:where(.admin-demo) .search-label {width:100%}
+:where(.admin-demo) #search {flex:1;width:auto}
+}
+
+@media(max-width:340px) {
+:where(.admin-demo) .rings {grid-template-columns:minmax(0,1fr)}
+}
+
+@media(max-width:480px) {
+:where(.admin-demo) .resource {padding:16px}
+:where(.admin-demo) .ring-card {padding:12px 8px}
+:where(.admin-demo) dialog header, :where(.admin-demo) .dialog-body, :where(.admin-demo) dialog footer {padding:16px}
+}
+
+@media(prefers-reduced-motion:reduce) {
+:where(.admin-demo) .button, :where(.admin-demo) .segments button, :where(.admin-demo) .toast {transition:none}
+}

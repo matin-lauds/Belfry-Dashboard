@@ -1,6 +1,8 @@
 'use strict';
 (() => {
-  const $ = id => document.getElementById(id);
+  const root = document.querySelector('.admin-demo');
+  if (!root) return;
+  const $ = id => root.querySelector('#'+id);
   const records = [
     { id: 'REC-001', name: 'Example project', status: 'active' },
     { id: 'REC-002', name: 'Sample document', status: 'pending' },
@@ -8,23 +10,25 @@
   ];
   const names = { active: 'Active', pending: 'Pending' };
   let filter = 'all', selected = null, trigger = null, timer = null;
-  const nav = Array.from(document.querySelectorAll('[data-page]'));
-  const filters = Array.from(document.querySelectorAll('[data-filter]'));
+  const nav = Array.from(root.querySelectorAll('nav [data-page]'));
+  const filters = Array.from(root.querySelectorAll('[data-filter]'));
   function notify(message) {
     $('toast').textContent = message;
     $('toast').classList.add('visible');
     clearTimeout(timer);
     timer = setTimeout(() => $('toast').classList.remove('visible'), 2800);
   }
-  function show(page) {
+  function show(page, returnId) {
     for (const id of ['overview','records','detail']) $(id).hidden = id !== page;
     for (const button of nav) {
       if (button.dataset.page === (page === 'detail' ? 'records' : page)) button.setAttribute('aria-current','page');
       else button.removeAttribute('aria-current');
     }
     if (page === 'records') render();
-    if (page === 'detail') $('detail-name').focus();
-    else $('content').focus();
+    const row = returnId && Array.from($('record-list').querySelectorAll('[data-row-id]'))
+      .find(button => button.dataset.rowId === returnId);
+    const target = row || (returnId ? $('search') : $(page).querySelector('h1'));
+    target.focus();
   }
   function element(tag, className, text) {
     const node = document.createElement(tag);
@@ -52,7 +56,7 @@
     const visible = records.filter(r => (filter === 'all' || r.status === filter) && (r.name+' '+r.id).toLowerCase().includes(q));
     const list = $('record-list');
     list.replaceChildren();
-    $('result-count').textContent = visible.length + ' matching records';
+    $('result-count').textContent = visible.length + (visible.length === 1 ? ' matching record' : ' matching records');
     if (!visible.length) {
       list.append(element('p','empty','No matching records. Change the filter or search.'));
       return;
@@ -60,6 +64,7 @@
     for (const record of visible) {
       const row = element('div','record-row');
       const main = element('button','row-main'); main.type='button';
+      main.dataset.rowId=record.id;
       const info = element('span','row-title',record.name);
       info.append(element('span','row-id',record.id));
       main.append(info,element('span','badge '+(record.status==='active'?'good':'warn'),names[record.status]));
@@ -74,11 +79,16 @@
   nav.forEach(b=>b.addEventListener('click',()=>show(b.dataset.page)));
   filters.forEach(b=>b.addEventListener('click',()=>{filter=b.dataset.filter;filters.forEach(x=>x.setAttribute('aria-pressed',String(x===b)));render()}));
   $('search').addEventListener('input',render);
-  $('refresh').addEventListener('click',()=>notify('Demo snapshot refreshed.'));
-  $('back').addEventListener('click',()=>show('records'));
+  $('view-records').addEventListener('click',()=>show('records'));
+  $('back').addEventListener('click',()=>show('records',selected?.id));
   $('detail-edit').addEventListener('click',()=>{if(selected) edit(selected,$('detail-edit'))});
   $('cancel').addEventListener('click',()=>$('edit-dialog').close());
-  $('edit-dialog').addEventListener('close',()=>{if(trigger?.isConnected) trigger.focus();else $('search').focus();trigger=null});
+  $('edit-dialog').addEventListener('close',()=>{
+    if ($('edit-dialog').open) return;
+    if (trigger?.isConnected && !trigger.closest('[hidden]')) trigger.focus();
+    else if (!$('records').hidden) $('search').focus();
+    trigger=null;
+  });
   $('edit-form').addEventListener('submit',event=>{
     event.preventDefault();
     if (!selected || !Object.hasOwn(names,$('edit-status').value)) return;
@@ -86,7 +96,7 @@
     $('detail-status').textContent=names[selected.status];
     if (!$('records').hidden) {
       render();
-      trigger=Array.from(document.querySelectorAll('[data-edit-id]')).find(b=>b.dataset.editId===selected.id)||$('search');
+      trigger=Array.from($('record-list').querySelectorAll('[data-edit-id]')).find(b=>b.dataset.editId===selected.id)||$('search');
     }
     $('edit-dialog').close();
     notify('Status saved locally for '+selected.id);

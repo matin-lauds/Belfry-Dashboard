@@ -10,13 +10,25 @@
 | Strong border | rgba(255,255,255,.14) | inputs, controls |
 | Text | #EDEDED | primary |
 | Secondary | #A1A1A6 | normal metadata |
-| Muted | #85858B | non-critical supporting copy; check contrast |
+| Muted | #96969C | secondary annotations and placeholders |
 | Green | #4CC38A | healthy/success |
 | Amber | #F59E0B | warning |
 | Red | #E5484D | failure/danger; use lighter text on dark |
 | Easing | cubic-bezier(.22,1,.36,1) | subtle transitions |
 
-Use system sans for data, controls, numerals and tables; optional system serif for section headings if already established. No embedded fonts or brand images. Use tabular numerals and monospace for short identifiers. Typical sizes: title 24px, section 15–17px, KPI 36px, body 14px, metadata 12–13px. Avoid low contrast for actionable text.
+## Typography
+
+The [stylesheet](../assets/dashboard.css) defines three local font stacks on `.admin-demo`. The [local font stylesheet](../assets/fonts/tinos.css) supplies Latin Tinos for the demo page titles. Controls and data use system fonts. Each device uses the first available face for each glyph.
+
+| Token | Family order | Use |
+|---|---|---|
+| `--font-ui` | `-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif` | Default headings, controls, tables and numbers |
+| `--font-id` | `ui-monospace, SFMono-Regular, Menlo, Consolas, monospace` | Short identifiers in list and detail views |
+| `--font-editorial` | `"Skill Tinos", Tinos, "Noto Serif SC", Georgia, serif` | Optional `.editorial-heading` on an h1 or h2 only |
+
+Use 14px at weight 400 with 1.6 line height for body copy. Page titles are 24px, section headings 16px and KPI values 36px, all at 700. Buttons use 13px at 600 and identifiers use 12px at 400. Use tabular numerals for KPIs, meter labels and tables. Check that long IDs remain readable and mixed-script labels wrap after the final fonts load.
+
+## Layout
 
 Desktop: 236px sticky sidebar, 1240px maximum content width, 32px/40px top/horizontal workspace padding, 72px bottom. Nav rows 36px, 16px line icons 1.5px stroke. Main cards 12px radius, 20–24px padding, 16px grid gaps. Controls 8px radius, 34–36px high; compact actions 28–30px on desktop, increase touch hit targets. Pill labels have aligned 26px height and minimum width, adapt to translation length.
 
